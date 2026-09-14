@@ -153,6 +153,12 @@ export function ManagerDeepDive() {
   const [manager, setManager] = useState<Manager>(defaultManager);
   const [fundType, setFundType] = useState<FundType>("All");
 
+  // KPI cards: NNB / NNBF month and YTD for the selected manager
+  const flowKpis = useMemo(
+    () => getManagerFlowKpis(manager, date, fundType),
+    [manager, date, fundType],
+  );
+
   // 1. Treemap data + hover
   const treeData = useMemo(
     () => getManagerAumByAfp(manager, date, fundType),
