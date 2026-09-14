@@ -2452,3 +2452,42 @@ export function getManagerRrrCompositionMonthly(manager: Manager, fundType: Fund
   });
   return { data, productLabels };
 }
+
+/**
+ * Month + YTD NNB / NNBF KPIs for a single manager, with a 4-month sparkline
+ * trend and month-over-month delta for each figure.
+ */
+export function getManagerFlowKpis(
+  manager: Manager,
+  date: string,
+  fundType: FundType = "All",
+) {
+  const at = (month: string, field: keyof MasterRow) =>
+    MASTER_DATA.reduce(
+      (acc, r) =>
+        r.Date === month && r.Manager === manager && matchesFundType(r, fundType)
+          ? acc + ((r[field] as number) ?? 0)
+          : acc,
+      0,
+    );
+  const idx = MONTHS.indexOf(date);
+  const prevMonth = MONTHS[Math.max(0, idx - 1)] ?? date;
+  const trendMonths = MONTHS.slice(Math.max(0, idx - 3), idx + 1);
+
+  const build = (field: keyof MasterRow) => {
+    const value = at(date, field);
+    const prev = at(prevMonth, field);
+    return {
+      value,
+      delta: prev === 0 ? 0 : (value - prev) / Math.abs(prev),
+      trend: trendMonths.map((m) => ({ m, v: at(m, field) })),
+    };
+  };
+
+  return {
+    nnbMonth: build("NNB_Month_USD"),
+    nnbYtd: build("NNB_YTD_USD"),
+    nnbfMonth: build("NNBF_Month_USD"),
+    nnbfYtd: build("NNBF_YTD_USD"),
+  };
+}
