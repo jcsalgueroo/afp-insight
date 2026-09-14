@@ -26,6 +26,7 @@ import {
   getManagerAfpCategoryDonut,
   getManagerAfpTer,
   getManagerAfpTopProducts,
+  getManagerFlowKpis,
   getManagerAumByAfp,
   getManagerMonthlyByAfp,
   getManagerNnbByCategoryByAfp,
