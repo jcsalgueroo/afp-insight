@@ -254,6 +254,36 @@ export function ManagerDeepDive() {
         </div>
       </div>
 
+      {/* KPI cards: NNB / NNBF month and YTD */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+        <KpiCard
+          label={`${manager} NNB (Month)`}
+          value={formatUSD(flowKpis.nnbMonth.value)}
+          delta={flowKpis.nnbMonth.delta}
+          trend={flowKpis.nnbMonth.trend}
+        />
+        <KpiCard
+          label={`${manager} NNB (YTD)`}
+          value={formatUSD(flowKpis.nnbYtd.value)}
+          delta={flowKpis.nnbYtd.delta}
+          trend={flowKpis.nnbYtd.trend}
+        />
+        <KpiCard
+          label={`${manager} NNBF (Month)`}
+          value={formatUSD(flowKpis.nnbfMonth.value)}
+          delta={flowKpis.nnbfMonth.delta}
+          trend={flowKpis.nnbfMonth.trend}
+        />
+        <KpiCard
+          label={`${manager} NNBF (YTD)`}
+          value={formatUSD(flowKpis.nnbfYtd.value)}
+          delta={flowKpis.nnbfYtd.delta}
+          trend={flowKpis.nnbfYtd.trend}
+        />
+      </div>
+
+
+
       {/* 1. AUM treemap by AFP with hover card */}
       <CardShell
         title="AUM by AFP"
