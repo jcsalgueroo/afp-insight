@@ -40,6 +40,7 @@ import {
 import { useDashboard } from "@/lib/dashboard-store";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { SegmentedToggle } from "@/components/widgets/SegmentedToggle";
+import { KpiCard } from "@/components/widgets/KpiCard";
 import { cn } from "@/lib/utils";
 
 const PERIOD_TOGGLE = [
