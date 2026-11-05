@@ -9,61 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as UcitsRouteImport } from './routes/ucits'
-import { Route as TargetsRouteImport } from './routes/targets'
-import { Route as SecuritiesRouteImport } from './routes/securities'
-import { Route as RevenueRouteImport } from './routes/revenue'
-import { Route as PerformanceRouteImport } from './routes/performance'
-import { Route as PenetrationRouteImport } from './routes/penetration'
-import { Route as NewProductsRouteImport } from './routes/new-products'
-import { Route as ManagerRouteImport } from './routes/manager'
-import { Route as FlowsRouteImport } from './routes/flows'
-import { Route as AfpRouteImport } from './routes/afp'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AfpRouteImport } from './routes/afp'
+import { Route as FlowsRouteImport } from './routes/flows'
+import { Route as ManagerRouteImport } from './routes/manager'
+import { Route as NewProductsRouteImport } from './routes/new-products'
+import { Route as PenetrationRouteImport } from './routes/penetration'
+import { Route as PerformanceRouteImport } from './routes/performance'
+import { Route as RevenueRouteImport } from './routes/revenue'
+import { Route as SecuritiesRouteImport } from './routes/securities'
+import { Route as TargetsRouteImport } from './routes/targets'
+import { Route as UcitsRouteImport } from './routes/ucits'
 
-const UcitsRoute = UcitsRouteImport.update({
-  id: '/ucits',
-  path: '/ucits',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TargetsRoute = TargetsRouteImport.update({
-  id: '/targets',
-  path: '/targets',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SecuritiesRoute = SecuritiesRouteImport.update({
-  id: '/securities',
-  path: '/securities',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RevenueRoute = RevenueRouteImport.update({
-  id: '/revenue',
-  path: '/revenue',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PerformanceRoute = PerformanceRouteImport.update({
-  id: '/performance',
-  path: '/performance',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PenetrationRoute = PenetrationRouteImport.update({
-  id: '/penetration',
-  path: '/penetration',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NewProductsRoute = NewProductsRouteImport.update({
-  id: '/new-products',
-  path: '/new-products',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ManagerRoute = ManagerRouteImport.update({
-  id: '/manager',
-  path: '/manager',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FlowsRoute = FlowsRouteImport.update({
-  id: '/flows',
-  path: '/flows',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AfpRoute = AfpRouteImport.update({
@@ -71,9 +31,49 @@ const AfpRoute = AfpRouteImport.update({
   path: '/afp',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const FlowsRoute = FlowsRouteImport.update({
+  id: '/flows',
+  path: '/flows',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManagerRoute = ManagerRouteImport.update({
+  id: '/manager',
+  path: '/manager',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewProductsRoute = NewProductsRouteImport.update({
+  id: '/new-products',
+  path: '/new-products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PenetrationRoute = PenetrationRouteImport.update({
+  id: '/penetration',
+  path: '/penetration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerformanceRoute = PerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RevenueRoute = RevenueRouteImport.update({
+  id: '/revenue',
+  path: '/revenue',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecuritiesRoute = SecuritiesRouteImport.update({
+  id: '/securities',
+  path: '/securities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TargetsRoute = TargetsRouteImport.update({
+  id: '/targets',
+  path: '/targets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UcitsRoute = UcitsRouteImport.update({
+  id: '/ucits',
+  path: '/ucits',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -175,67 +175,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/ucits': {
-      id: '/ucits'
-      path: '/ucits'
-      fullPath: '/ucits'
-      preLoaderRoute: typeof UcitsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/targets': {
-      id: '/targets'
-      path: '/targets'
-      fullPath: '/targets'
-      preLoaderRoute: typeof TargetsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/securities': {
-      id: '/securities'
-      path: '/securities'
-      fullPath: '/securities'
-      preLoaderRoute: typeof SecuritiesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/revenue': {
-      id: '/revenue'
-      path: '/revenue'
-      fullPath: '/revenue'
-      preLoaderRoute: typeof RevenueRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/performance': {
-      id: '/performance'
-      path: '/performance'
-      fullPath: '/performance'
-      preLoaderRoute: typeof PerformanceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/penetration': {
-      id: '/penetration'
-      path: '/penetration'
-      fullPath: '/penetration'
-      preLoaderRoute: typeof PenetrationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/new-products': {
-      id: '/new-products'
-      path: '/new-products'
-      fullPath: '/new-products'
-      preLoaderRoute: typeof NewProductsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/manager': {
-      id: '/manager'
-      path: '/manager'
-      fullPath: '/manager'
-      preLoaderRoute: typeof ManagerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/flows': {
-      id: '/flows'
-      path: '/flows'
-      fullPath: '/flows'
-      preLoaderRoute: typeof FlowsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/afp': {
@@ -245,11 +189,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AfpRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/flows': {
+      id: '/flows'
+      path: '/flows'
+      fullPath: '/flows'
+      preLoaderRoute: typeof FlowsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/manager': {
+      id: '/manager'
+      path: '/manager'
+      fullPath: '/manager'
+      preLoaderRoute: typeof ManagerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new-products': {
+      id: '/new-products'
+      path: '/new-products'
+      fullPath: '/new-products'
+      preLoaderRoute: typeof NewProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/penetration': {
+      id: '/penetration'
+      path: '/penetration'
+      fullPath: '/penetration'
+      preLoaderRoute: typeof PenetrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/performance': {
+      id: '/performance'
+      path: '/performance'
+      fullPath: '/performance'
+      preLoaderRoute: typeof PerformanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/revenue': {
+      id: '/revenue'
+      path: '/revenue'
+      fullPath: '/revenue'
+      preLoaderRoute: typeof RevenueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/securities': {
+      id: '/securities'
+      path: '/securities'
+      fullPath: '/securities'
+      preLoaderRoute: typeof SecuritiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/targets': {
+      id: '/targets'
+      path: '/targets'
+      fullPath: '/targets'
+      preLoaderRoute: typeof TargetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ucits': {
+      id: '/ucits'
+      path: '/ucits'
+      fullPath: '/ucits'
+      preLoaderRoute: typeof UcitsRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
