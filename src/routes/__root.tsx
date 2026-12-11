@@ -88,8 +88,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "AFP Portfolio Intelligence" },
       { name: "twitter:description", content: "Institutional analytics dashboard for the Colombian AFP market." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/eeb2befc-1d9c-4912-80f3-374baf1a83e6" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/eeb2befc-1d9c-4912-80f3-374baf1a83e6" },
     ],
     links: [
       {

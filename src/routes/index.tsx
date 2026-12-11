@@ -6,6 +6,10 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Executive Scorecard — AFP Portfolio Intelligence" },
       { name: "description", content: "BlackRock RRR, AUM and NNB across the AFP institutional market." },
+      { property: "og:title", content: "Executive Scorecard \u2014 AFP Portfolio Intelligence" },
+      { property: "og:description", content: "BlackRock RRR, AUM and NNB across the AFP institutional market." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Index,
